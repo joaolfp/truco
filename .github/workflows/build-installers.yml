@@ -115,6 +115,11 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: |
           cargo build --release --locked
+          apprun_dir="$HOME/.cache/.cargo-packager/AppImage"
+          mkdir -p "$apprun_dir"
+          curl -fsSL -o "$apprun_dir/AppRun-x86_64" \
+            https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-x86_64
+          chmod 755 "$apprun_dir/AppRun-x86_64"
           cargo packager --release -f appimage,deb
           mkdir dist
           cp target/release/*.AppImage dist/Truco-Linux-x86_64.AppImage
