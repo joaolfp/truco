@@ -1,24 +1,5 @@
 name: Build installers
 
-# Builds the installers that players download from the landing page:
-#   Windows -> Truco-Windows-Setup.exe     (NSIS installer)
-#   macOS   -> Truco-macOS.dmg             (universal: Apple Silicon + Intel)
-#   Linux   -> Truco-Linux-x86_64.AppImage and Truco-Linux-amd64.deb
-#
-# The file names never change between versions, so the landing page can link
-# to https://github.com/joaolfp/truco/releases/latest/download/<file>.
-#
-# - Called by release-plz.yml right after a release is created: uploads the
-#   installers to that GitHub release.
-# - On pull requests that touch packaging: only builds, as a check
-#   (the installers are kept as workflow artifacts). Skipped on release-plz
-#   PRs, which only bump the version.
-# - On pushes to main that change dependencies or this workflow: only builds,
-#   to save the Rust cache. PRs cannot read each other's caches, but they can
-#   all read the one from main. Skipped on release commits, which already
-#   build the installers through release-plz.yml.
-# - Manually (Actions tab): builds a tag and uploads to its release.
-
 on:
   workflow_call:
     inputs:
@@ -49,7 +30,6 @@ on:
 permissions:
   contents: write
 
-# A new push to the same PR cancels the previous check run.
 concurrency:
   group: installers-${{ inputs.tag || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -57,9 +37,6 @@ concurrency:
 jobs:
   build:
     name: ${{ matrix.name }}
-    # Release PRs only bump the version; the installers are built once, right
-    # after that PR is merged and the release is created.
-    # Calls from release-plz.yml are also push events, but they set the tag.
     if: >-
       inputs.tag != ''
       || (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release-plz-'))
@@ -74,8 +51,6 @@ jobs:
           - name: macOS
             os: macos-15-intel
           - name: Linux
-            # Oldest supported runner: an older glibc makes the AppImage run
-            # on more distributions.
             os: ubuntu-22.04
 
     steps:
@@ -90,15 +65,11 @@ jobs:
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
-        # libfuse2 for the AppImage, libasound2-dev for game sounds (ALSA).
         run: sudo apt-get update && sudo apt-get install -y libfuse2 libasound2-dev
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          # Not shared with the CI workflow, whose job is also called "build"
-          # but makes debug builds on another Ubuntu version.
           shared-key: installers
-          # Only caches saved on main can be reused by every PR and release.
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Install cargo-packager
@@ -124,8 +95,6 @@ jobs:
           lipo -create -output target/universal-apple-darwin/release/truco \
             target/aarch64-apple-darwin/release/truco \
             target/x86_64-apple-darwin/release/truco
-          # hdiutil sometimes fails to eject the disk image ("Resource busy"),
-          # so clean up and retry a few times.
           for attempt in 1 2 3; do
             if cargo packager --release --target universal-apple-darwin -f dmg; then
               break
@@ -146,7 +115,6 @@ jobs:
       - name: Package (Linux)
         if: runner.os == 'Linux'
         env:
-          # linuxdeploy is itself an AppImage; run it without mounting FUSE.
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: |
           cargo build --release --locked
