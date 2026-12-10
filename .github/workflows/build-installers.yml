@@ -13,6 +13,10 @@ name: Build installers
 # - On pull requests that touch packaging: only builds, as a check
 #   (the installers are kept as workflow artifacts). Skipped on release-plz
 #   PRs, which only bump the version.
+# - On pushes to main that change dependencies or this workflow: only builds,
+#   to save the Rust cache. PRs cannot read each other's caches, but they can
+#   all read the one from main. Skipped on release commits, which already
+#   build the installers through release-plz.yml.
 # - Manually (Actions tab): builds a tag and uploads to its release.
 
 on:
@@ -28,6 +32,12 @@ on:
         description: Release tag to build and upload to (e.g. v0.2.0)
         required: true
         type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/build-installers.yml
+      - Cargo.toml
+      - Cargo.lock
   pull_request:
     paths:
       - .github/workflows/build-installers.yml
@@ -49,7 +59,11 @@ jobs:
     name: ${{ matrix.name }}
     # Release PRs only bump the version; the installers are built once, right
     # after that PR is merged and the release is created.
-    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-plz-')
+    # Calls from release-plz.yml are also push events, but they set the tag.
+    if: >-
+      inputs.tag != ''
+      || (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release-plz-'))
+      || (github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'chore: release'))
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -80,6 +94,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libfuse2 libasound2-dev
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # Not shared with the CI workflow, whose job is also called "build"
+          # but makes debug builds on another Ubuntu version.
+          shared-key: installers
+          # Only caches saved on main can be reused by every PR and release.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Install cargo-packager
         uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
