@@ -104,7 +104,22 @@ jobs:
           lipo -create -output target/universal-apple-darwin/release/truco \
             target/aarch64-apple-darwin/release/truco \
             target/x86_64-apple-darwin/release/truco
-          cargo packager --release --target universal-apple-darwin -f dmg
+          # hdiutil sometimes fails to eject the disk image ("Resource busy"),
+          # so clean up and retry a few times.
+          for attempt in 1 2 3; do
+            if cargo packager --release --target universal-apple-darwin -f dmg; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "::warning::DMG packaging failed (attempt $attempt), retrying"
+            sleep 15
+            if [ -d /Volumes/Truco ]; then
+              hdiutil detach /Volumes/Truco -force || true
+            fi
+            rm -f target/universal-apple-darwin/release/*.dmg
+          done
           mkdir dist
           cp target/universal-apple-darwin/release/*.dmg dist/Truco-macOS.dmg
 
