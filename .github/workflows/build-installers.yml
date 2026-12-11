@@ -79,7 +79,7 @@ jobs:
           rustup default "$active"
           for toolchain in $(rustup toolchain list | cut -d' ' -f1); do
             if [ "$toolchain" != "$active" ]; then
-              rustup toolchain uninstall "$toolchain"
+              rustup toolchain uninstall "$toolchain" || echo "::warning::Could not remove $toolchain"
             fi
           done
 
