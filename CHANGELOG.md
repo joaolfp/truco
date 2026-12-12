@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.2](https://github.com/joaolfp/truco/compare/v0.3.1...v0.3.2) - 2026-12-12
+
+### Dependency Updates
+
+- *(deps)* update taiki-e/install-action action to v2.91.0 ([#53](https://github.com/joaolfp/truco/pull/53))
+
 ## [0.3.1](https://github.com/joaolfp/truco/compare/v0.3.0...v0.3.1) - 2026-12-10
 
 ### Bug Fixes
