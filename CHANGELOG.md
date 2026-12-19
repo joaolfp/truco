@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.2](https://github.com/joaolfp/truco/compare/v0.3.1...v0.3.2) - 2026-12-19
+
+### Dependency Updates
+
+- *(deps)* update taiki-e/install-action action to v2.91.4 ([#58](https://github.com/joaolfp/truco/pull/58))
+- *(deps)* update actions/upload-pages-artifact action to v5.0.1 ([#57](https://github.com/joaolfp/truco/pull/57))
+- *(deps)* update taiki-e/install-action action to v2.91.3 ([#56](https://github.com/joaolfp/truco/pull/56))
+- *(deps)* update taiki-e/install-action action to v2.91.2 ([#55](https://github.com/joaolfp/truco/pull/55))
+- *(deps)* update taiki-e/install-action action to v2.91.1 ([#54](https://github.com/joaolfp/truco/pull/54))
+- *(deps)* update taiki-e/install-action action to v2.91.0 ([#53](https://github.com/joaolfp/truco/pull/53))
+
 ## [0.3.1](https://github.com/joaolfp/truco/compare/v0.3.0...v0.3.1) - 2026-12-10
 
 ### Bug Fixes
