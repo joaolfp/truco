@@ -2,6 +2,33 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.2](https://github.com/joaolfp/truco/compare/v0.3.1...v0.3.2) - 2027-01-02
+
+### Dependency Updates
+
+- *(deps)* update taiki-e/install-action action to v2.91.16 ([#74](https://github.com/joaolfp/truco/pull/74))
+- *(deps)* update taiki-e/install-action action to v2.91.15 ([#73](https://github.com/joaolfp/truco/pull/73))
+- *(deps)* update taiki-e/install-action action to v2.91.14 ([#72](https://github.com/joaolfp/truco/pull/72))
+- *(deps)* update zizmor to v1.34.0 to latest ([#71](https://github.com/joaolfp/truco/pull/71))
+- *(deps)* update taiki-e/install-action action to v2.91.13 ([#70](https://github.com/joaolfp/truco/pull/70))
+- *(deps)* update taiki-e/install-action action to v2.91.12 ([#69](https://github.com/joaolfp/truco/pull/69))
+- *(deps)* update taiki-e/install-action action to v2.91.11 ([#68](https://github.com/joaolfp/truco/pull/68))
+- *(deps)* update Rust crate ureq to v3.6.1 ([#67](https://github.com/joaolfp/truco/pull/67))
+- *(deps)* update release-plz/action action to v0.5.150 ([#66](https://github.com/joaolfp/truco/pull/66))
+- *(deps)* update taiki-e/install-action action to v2.91.10 ([#65](https://github.com/joaolfp/truco/pull/65))
+- *(deps)* update taiki-e/install-action action to v2.91.9 ([#64](https://github.com/joaolfp/truco/pull/64))
+- *(deps)* update rust to v1.101.0 to v1.101.0 ([#63](https://github.com/joaolfp/truco/pull/63))
+- *(deps)* update taiki-e/install-action action to v2.91.8 ([#62](https://github.com/joaolfp/truco/pull/62))
+- *(deps)* update taiki-e/install-action action to v2.91.7 ([#61](https://github.com/joaolfp/truco/pull/61))
+- *(deps)* update taiki-e/install-action action to v2.91.6 ([#60](https://github.com/joaolfp/truco/pull/60))
+- *(deps)* update taiki-e/install-action action to v2.91.5 ([#59](https://github.com/joaolfp/truco/pull/59))
+- *(deps)* update taiki-e/install-action action to v2.91.4 ([#58](https://github.com/joaolfp/truco/pull/58))
+- *(deps)* update actions/upload-pages-artifact action to v5.0.1 ([#57](https://github.com/joaolfp/truco/pull/57))
+- *(deps)* update taiki-e/install-action action to v2.91.3 ([#56](https://github.com/joaolfp/truco/pull/56))
+- *(deps)* update taiki-e/install-action action to v2.91.2 ([#55](https://github.com/joaolfp/truco/pull/55))
+- *(deps)* update taiki-e/install-action action to v2.91.1 ([#54](https://github.com/joaolfp/truco/pull/54))
+- *(deps)* update taiki-e/install-action action to v2.91.0 ([#53](https://github.com/joaolfp/truco/pull/53))
+
 ## [0.3.1](https://github.com/joaolfp/truco/compare/v0.3.0...v0.3.1) - 2026-12-10
 
 ### Bug Fixes
